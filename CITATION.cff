@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software and the relevant mathematical sources."
+type: software
+title: "Econometrics in Lean"
+authors:
+  - family-names: Kaji
+    given-names: Tetsuya
+keywords:
+  - econometrics
+  - causal inference
+  - statistics
+  - Lean
+license: Apache-2.0
