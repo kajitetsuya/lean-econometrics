@@ -101,6 +101,7 @@ public import Econometrics.Identification.Composition
 public import Econometrics.Identification.ConditionalMoments
 public import Econometrics.Identification.Couplings
 public import Econometrics.Identification.IdentifiedSet
+public import Econometrics.Identification.JointResponse
 public import Econometrics.Identification.LinearMoments
 public import Econometrics.Identification.ResponseTransport
 public import Econometrics.Identification.SharpBounds

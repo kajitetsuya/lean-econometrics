@@ -44,6 +44,7 @@ Each file below is a standalone client. After the full build, use `lake env lean
 | Can the same randomized trial identify one target and only bound another? | [Binary encouragement](Workflows/BinaryEncouragement.lean) |
 | Why does imputing missing outcomes require a sharp null? | [Randomization inference](Workflows/Randomization.lean) |
 | How does a fitted weight enter a two-step confidence interval? | [Two-step GMM](Workflows/TwoStepGMM.lean) |
+| Can two attainable target values arise from the same model? | [Joint identification](Workflows/JointIdentification.lean) |
 | What changes when the response regression is learned? | [Adjusted means](Workflows/LearnedAdjustment.lean) |
 | When do individual and cluster weights change the target? | [Unequal clusters](Workflows/ClusterWeighting.lean) |
 | What remains valid when take-up vanishes? | [Weak instruments](Workflows/WeakInstruments.lean) |
@@ -58,7 +59,7 @@ This is an independent research library. Selected definitions and results are ca
 
 ## Verify
 
-Run `python scripts/verify.py` with Python 3.10 or later to build the project, check each workflow separately and audit the axiom dependencies of compiled declarations. For an unmodified source distribution, add `--checksums` to verify the supplied SHA-256 manifest before building. The manifest covers the distributed source files, excluding itself.
+Run `python scripts/verify.py` with Python 3.10 or later to build the project, check each workflow separately, and audit the axiom dependencies of compiled declarations. For an unmodified source distribution, add `--checksums` to verify the supplied SHA-256 manifest before building. The manifest covers the distributed source files, excluding itself.
 
 ## License
 

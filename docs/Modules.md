@@ -122,6 +122,7 @@ Choose a file below or import the whole library with `import Econometrics`. Exam
 | [`Econometrics.Identification.ConditionalMoments`](../Econometrics/Identification/ConditionalMoments.lean) | Finite conditional moments |
 | [`Econometrics.Identification.Couplings`](../Econometrics/Identification/Couplings.lean) | Identification with fixed marginal laws and unrestricted dependence |
 | [`Econometrics.Identification.IdentifiedSet`](../Econometrics/Identification/IdentifiedSet.lean) | Identified sets |
+| [`Econometrics.Identification.JointResponse`](../Econometrics/Identification/JointResponse.lean) | Joint identification of ATE and never-taker successes |
 | [`Econometrics.Identification.LinearMoments`](../Econometrics/Identification/LinearMoments.lean) | Linear moment identification |
 | [`Econometrics.Identification.ResponseTransport`](../Econometrics/Identification/ResponseTransport.lean) | Binary IV transport with one unobserved share |
 | [`Econometrics.Identification.SharpBounds`](../Econometrics/Identification/SharpBounds.lean) | Attainment and approximation for scalar identified sets |

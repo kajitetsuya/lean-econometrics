@@ -8,13 +8,15 @@ Start with a theorem's type. A theorem that transfers an assumed limit to covera
 
 In the [binary trial](../Workflows/BinaryEncouragement.lean), the same observed cells yield the closed average treatment effect interval [1/2, 1] and an always-taker share of zero. [Response transport](../Econometrics/Identification/ResponseTransport.lean) studies a different restriction. It retains an unobserved share as a completion variable. Strict positivity can make the upper endpoint unattainable.
 
-The causal modules keep assignment, treatment receipt and outcome distinct. [Finite randomization](../Workflows/Randomization.lean) illustrates why knowing an average treatment effect need not determine every missing potential outcome. [Mean weighting](../Econometrics/Causal/MeanWeighting.lean) separates mean exchangeability, support and integrability.
+The [joint target](../Workflows/JointIdentification.lean) pairs the average treatment effect with the population share q of never-receivers who would have outcome one if treated. Without that extra restriction, the attainable pairs are (1/2 + q, q) for 0 ≤ q ≤ 1/2. Both marginal sets contain 1/2, but no single compatible law attains the pair (1/2, 1/2).
+
+The causal modules keep assignment, treatment receipt, and outcome distinct. [Finite randomization](../Workflows/Randomization.lean) illustrates why knowing an average treatment effect need not determine every missing potential outcome. [Mean weighting](../Econometrics/Causal/MeanWeighting.lean) separates mean exchangeability, support, and integrability.
 
 ## Estimation and feasible inference
 
-[Profile estimation](../Econometrics/Estimation/ProfileEstimation.lean) separates approximation, sampling and optimization errors. [Two-step GMM](../Workflows/TwoStepGMM.lean) checks pointwise coverage for a specified instrument law. Its treatment of weak identification differs from [paired Gaussian inversion](../Econometrics/Inference/BinaryReceipt.lean), which assumes a constant effect, independent binary receipt and unit Gaussian noise.
+[Profile estimation](../Econometrics/Estimation/ProfileEstimation.lean) separates approximation, sampling, and optimization errors. [Two-step GMM](../Workflows/TwoStepGMM.lean) checks pointwise coverage for a specified instrument law. Its treatment of weak identification differs from [paired Gaussian inversion](../Econometrics/Inference/BinaryReceipt.lean), which assumes a constant effect, independent binary receipt, and unit Gaussian noise.
 
-[Split-sample inference](../Econometrics/Inference/MeasurableLearners.lean) assumes a training and evaluation product law, conditional error rates and oracle limit laws. It derives score replacement, fitted variance consistency and coverage. The [concrete two-fold estimator](../Workflows/LearnedAdjustment.lean) uses separated probability values of 1/4 and 3/4. The [cluster example](../Workflows/ClusterWeighting.lean) has identical observations within each cluster and a known mean cluster size.
+[Split-sample inference](../Econometrics/Inference/MeasurableLearners.lean) assumes a training and evaluation product law, conditional error rates, and oracle limit laws. It derives score replacement, fitted variance consistency, and coverage. The [concrete two-fold estimator](../Workflows/LearnedAdjustment.lean) uses separated probability values of 1/4 and 3/4. The [cluster example](../Workflows/ClusterWeighting.lean) has identical observations within each cluster and a known mean cluster size.
 
 The [efficiency example](../Econometrics/Inference/NoisyEfficiency.lean) proves attainment along a particular likelihood path. Competing procedures must satisfy a joint limit and regular shifts along that path.
 
@@ -28,4 +30,4 @@ The [efficiency example](../Econometrics/Inference/NoisyEfficiency.lean) proves 
 
 ## Further topics
 
-The [module index](Modules.md) includes results on time series, finite samples, posterior updating, partial identification and nonregular limits. For example, [finite misspecified Bayes](../Econometrics/Inference/FiniteMisspecifiedBayes.lean) treats a finite family, and [bootstrap behavior at a kink](../Econometrics/Inference/KinkBootstrap.lean) is studied in an explicit experiment. Use the module statements to check which conditions must be supplied in a new application.
+The [module index](Modules.md) includes results on time series, finite samples, posterior updating, partial identification, and nonregular limits. For example, [finite misspecified Bayes](../Econometrics/Inference/FiniteMisspecifiedBayes.lean) treats a finite family, and [bootstrap behavior at a kink](../Econometrics/Inference/KinkBootstrap.lean) is studied in an explicit experiment. Use the module statements to check which conditions must be supplied in a new application.
