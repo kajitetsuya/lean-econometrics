@@ -57,7 +57,7 @@ private theorem arm_consistency_ae (hx : Measurable x) (hd : Measurable d)
     lintegral_map (Kernel.measurable_coe _ hs) hw,
     setLIntegral_preimage_condDistrib hw hy.aemeasurable hs (hB.inter ha),
     setLIntegral_preimage_condDistrib hw hv.aemeasurable hs (hB.inter ha)]
-  exact hc.inter_eq (fun _ h => h.2) s
+  exact hc.inter_eq (B := w ⁻¹' (B ∩ (Prod.snd ⁻¹' {a}))) (fun _ h => h.2) s
 
 /-- Standardization averages the observed conditional distribution over the
 population covariate law, with the treatment coordinate fixed. -/

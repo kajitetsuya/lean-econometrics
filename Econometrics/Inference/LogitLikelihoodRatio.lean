@@ -707,8 +707,8 @@ theorem slopeLikelihoodRatio_chiSquare {K : ℝ} (hK : 0 < K)
   have hQ : TendstoInDistribution (fun n z ↦ f (normalizedScore Z slopeInfluence n z))
       atTop id (fun _ ↦ μ) (centralChiSquare 1) := by
     refine ⟨hSquare.forall_aemeasurable, measurable_id.aemeasurable, ?_⟩
-    have he : (⟨(gaussianReal 0 4).map (f ∘ id), inferInstance⟩ : ProbabilityMeasure ℝ) =
-        ⟨(centralChiSquare 1).map id, inferInstance⟩ := by
+    have he : ((gaussianReal 0 4).map (f ∘ id)).toProbabilityMeasure =
+        ((centralChiSquare 1).map id).toProbabilityMeasure := by
       apply Subtype.ext
       exact hmap.trans Measure.map_id.symm
     have ht := hSquare.tendsto

@@ -250,8 +250,8 @@ theorem maximizedLikelihoodRatio_chiSquare
       (centralChiSquare (Module.finrank ℝ ↥(Uᗮ ⊓ V))) := by
     refine ⟨hgauss.forall_aemeasurable, measurable_id.aemeasurable, ?_⟩
     have ht := hgauss.tendsto
-    have hp : (⟨(stdGaussian E).map (q ∘ id), inferInstance⟩ : ProbabilityMeasure ℝ) =
-        ⟨(centralChiSquare (Module.finrank ℝ ↥(Uᗮ ⊓ V))).map id, inferInstance⟩ := by
+    have hp : ((stdGaussian E).map (q ∘ id)).toProbabilityMeasure =
+        ((centralChiSquare (Module.finrank ℝ ↥(Uᗮ ⊓ V))).map id).toProbabilityMeasure := by
       apply Subtype.ext
       exact hchi.trans Measure.map_id.symm
     rw [hp] at ht

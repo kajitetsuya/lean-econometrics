@@ -98,7 +98,7 @@ theorem normalizedScore_clt :
     TendstoInDistribution normalizedScore atTop S (fun _ => law) G := by
   let C := fun n ω => WithLp.toLp 2 (normalizedScore n ω)
   have h : TendstoInDistribution C atTop id (fun _ => law) G := by
-    apply TendstoInDistribution.of_inner (P' := G) measurable_id.aemeasurable
+    apply MeasureTheory.TendstoInDistribution.of_inner (P' := G) measurable_id.aemeasurable
     · intro n
       exact (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).measurable.comp_aemeasurable
         (normalizedScore_measurable n).aemeasurable

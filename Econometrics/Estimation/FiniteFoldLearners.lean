@@ -27,8 +27,12 @@ theorem trainingIndex_injective (n : ℕ) (fold : Bool) :
 
 theorem trainingIndex_lt (n : ℕ) (fold : Bool) (i : Fin (n / 2)) :
     trainingIndex n fold i < n := by
-  have hi := i.isLt
-  cases fold <;> simp [trainingIndex] <;> omega
+  have bound : n / 2 + n / 2 ≤ n := by
+    rw [← Nat.mul_two]
+    exact Nat.div_mul_le_self n 2
+  cases fold
+  · exact lt_of_lt_of_le i.isLt (Nat.le_trans (Nat.le_add_right _ _) bound)
+  · exact lt_of_lt_of_le (Nat.add_lt_add_left i.isLt _) bound
 
 /-- Pick the held-out fold of an actual row. -/
 def firstHalf (n k : ℕ) : Bool := decide (k < n / 2)
@@ -37,7 +41,7 @@ theorem trainingIndex_other_half (n k : ℕ) (i : Fin (n / 2)) :
     firstHalf n (trainingIndex n (firstHalf n k) i) = !(firstHalf n k) := by
   have hi := i.isLt
   by_cases hk : k < n / 2
-  · have h : ¬ n / 2 + (i : ℕ) < n / 2 := by omega
+  · have h : ¬ n / 2 + (i : ℕ) < n / 2 := Nat.not_lt.mpr (Nat.le_add_right _ _)
     simp [firstHalf, trainingIndex, hk, h]
   · simp [firstHalf, trainingIndex, hk, hi]
 

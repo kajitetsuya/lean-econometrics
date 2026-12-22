@@ -40,7 +40,7 @@ def update (μ : Measure Θ) [IsProbabilityMeasure μ] (L : Θ → X → ℝ≥0
     refine Measurable.ite ?_ measurable_const ?_
     · exact (he (measurableSet_singleton 0)).union (he (measurableSet_singleton ∞))
     refine Measure.measurable_of_measurable_coe _ fun s hs => ?_
-    simp only [Measure.smul_apply, smul_eq_mul, withDensity_apply _ hs]
+    simp only [smul_apply, smul_eq_mul, withDensity_apply _ hs]
     exact he.inv.mul h.lintegral_prod_left
 
 theorem update_apply (x : X) :
@@ -55,7 +55,7 @@ instance : IsMarkovKernel (update μ L hL) := by
   · infer_instance
   · rename_i h
     constructor
-    rw [Measure.smul_apply, smul_eq_mul, withDensity_apply _ MeasurableSet.univ, setLIntegral_univ]
+    rw [smul_apply, smul_eq_mul, withDensity_apply _ MeasurableSet.univ, setLIntegral_univ]
     exact ENNReal.inv_mul_cancel (not_or.mp h).1 (not_or.mp h).2
 
 variable {κ : Kernel Θ X} {ν : Measure X} [SFinite ν]
@@ -113,7 +113,7 @@ theorem update_ae_posterior [StandardBorelSpace Θ] [Nonempty Θ]
       by_cases h : evidence μ L x = 0
       · rw [h,zero_mul]
         exact (bot_unique (le_trans (setLIntegral_le_lintegral _ _) h.le)).symm
-      · rw [ite_eq_right (not_or.mpr ⟨h,hx.ne⟩), Measure.smul_apply, smul_eq_mul,
+      · rw [ite_eq_right (not_or.mpr ⟨h,hx.ne⟩), smul_apply, smul_eq_mul,
           withDensity_apply _ ht, ← mul_assoc, ENNReal.mul_inv_cancel h hx.ne, one_mul]
     _ = ∫⁻ θ in t, ∫⁻ x in s, L θ x ∂ν ∂μ := (lintegral_lintegral_swap hL.aemeasurable).symm
     _ = _ := by

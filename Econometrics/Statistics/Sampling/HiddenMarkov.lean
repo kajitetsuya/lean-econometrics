@@ -58,13 +58,13 @@ theorem forward_eq_pathSum (ys : List O) (j : S) :
   | nil => simp [forward, weightedPaths]
   | cons y ys ih =>
     simp only [forward, step, weightedPaths, Multiset.map_bind, Multiset.sum_bind,
-      Multiset.map_map, Function.comp_def, Multiset.sum_map_mul_right, ← ih] <;> rfl
+      Multiset.map_map, Function.comp_def, Multiset.sum_map_mul_right, ← ih]; rfl
 
 /-- The likelihood sums joint weights over every latent path. -/
 theorem likelihood_eq_pathSum (ys : List O) :
     M.likelihood ys =
       (((Finset.univ : Finset S).val.bind (M.weightedPaths ys)).map Prod.snd).sum := by
-  simp only [likelihood, Multiset.map_bind, Multiset.sum_bind, ← M.forward_eq_pathSum] <;> rfl
+  simp only [likelihood, Multiset.map_bind, Multiset.sum_bind, ← M.forward_eq_pathSum]; rfl
 
 theorem forward_nonneg (ys : List O) (j : S) : 0 ≤ M.forward ys j := by
   induction ys generalizing j with

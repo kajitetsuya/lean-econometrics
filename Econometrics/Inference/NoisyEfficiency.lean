@@ -92,8 +92,8 @@ theorem fitted_shift (t : ℝ) :
     rw [show (fun y : ℝ => y/2 + t*(1/2)) =
       (fun y : ℝ => y/2) ∘ (fun y => y + t) by funext y; simp; ring,
       ← Measure.map_map (by fun_prop) (by fun_prop), gaussianReal_map_add_const, zero_add]
-  have he' : (⟨(gaussianReal 0 1).map (fun y : ℝ => y/2 + t*(1/2)), inferInstance⟩ : ProbabilityMeasure ℝ) =
-      (⟨(gaussianReal t 1).map (fun y : ℝ => y/2), inferInstance⟩ : ProbabilityMeasure ℝ) := Subtype.ext he
+  have he' : ((gaussianReal 0 1).map (fun y : ℝ => y/2 + t*(1/2))).toProbabilityMeasure =
+      ((gaussianReal t 1).map (fun y : ℝ => y/2)).toProbabilityMeasure := Subtype.ext he
   rw [he']
   exact h.tendsto
 

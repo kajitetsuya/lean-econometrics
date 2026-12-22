@@ -21,7 +21,7 @@ local instance : DiscreteMeasurableSpace (Fin 4) := ⟨fun _ => trivial⟩
 noncomputable def law : Measure (Fin 4) := (1 / 4 : ℝ≥0∞) • Measure.count
 
 instance : IsProbabilityMeasure law := ⟨by
-  simp [law, Measure.smul_apply, Measure.count_univ]
+  simp [law, smul_apply, Measure.count_univ]
   exact ENNReal.inv_mul_cancel (by norm_num) (by simp)⟩
 
 def regressor : Fin 4 → ℝ := ![1, 1, -1, -1]

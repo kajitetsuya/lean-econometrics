@@ -43,7 +43,7 @@ theorem measurableSet_crosses (hE : StronglyAdapted ℱ E) (b : ℝ) :
 
 /-- Stop at the first crossing through horizon `N`, and at `N` if no crossing occurs. -/
 noncomputable def firstCrossing (E : ℕ → Ω → ℝ) (b : ℝ) (N : ℕ) (ω : Ω) : WithTop ℕ :=
-  (hittingBtwn E {x : ℝ | b ≤ x} 0 N ω : ℕ)
+  (Function.hittingBtwn (E · ω) {x : ℝ | b ≤ x} 0 N : ℕ)
 
 theorem firstCrossing_isStoppingTime (hE : StronglyAdapted ℱ E) (b : ℝ) (N : ℕ) :
     IsStoppingTime ℱ (firstCrossing E b N) :=
@@ -51,7 +51,7 @@ theorem firstCrossing_isStoppingTime (hE : StronglyAdapted ℱ E) (b : ℝ) (N :
 
 theorem firstCrossing_le (b : ℝ) (N : ℕ) (ω : Ω) : firstCrossing E b N ω ≤ N := by
   unfold firstCrossing
-  exact_mod_cast (hittingBtwn_le (u := E) (s := {x : ℝ | b ≤ x}) (n := 0) (m := N) (ω := ω))
+  exact_mod_cast (Function.hittingBtwn_le (E · ω) {x : ℝ | b ≤ x} 0 N)
 
 /-- Bounded optional stopping applied to the first crossing. -/
 theorem mul_measure_crossesBy_le [IsProbabilityMeasure μ]
@@ -68,7 +68,8 @@ theorem mul_measure_crossesBy_le [IsProbabilityMeasure μ]
   have hmeas := measurableSet_crossesBy hE.stronglyAdapted (b : ℝ) N
   have hle : ∀ ω ∈ crossesBy E b N, (b : ℝ) ≤ stoppedValue E τ ω := by
     rintro ω ⟨n, hn, hb⟩
-    exact stoppedValue_hittingBtwn_mem ⟨n, ⟨Nat.zero_le _, hn⟩, hb⟩
+    exact stoppedValue_hittingBtwn_mem (u := E) (s := Set.Ici (b : ℝ)) (n := 0) (m := N)
+      (ω := ω) ⟨n, ⟨Nat.zero_le _, hn⟩, hb⟩
   have hI : Integrable (stoppedValue E τ) μ :=
     integrable_stoppedValue ℕ hτ hE.integrable hbound
   have hmass := setIntegral_ge_of_const_le_real hmeas (measure_ne_top μ _) hle hI.integrableOn

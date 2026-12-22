@@ -54,7 +54,7 @@ theorem posterior_tail_le (hL : Measurable (Function.uncurry L))
       exact (setLIntegral_mono' hN (lower x hd)).trans (setLIntegral_le_lintegral _ _)
     have he' : evidence prior L x ≠ 0 := (lt_of_lt_of_le (pos_iff_ne_zero.mpr (mul_ne_zero hb.ne' hp.ne')) he).ne'
     change ε ≤ update prior L hL x B at hx
-    rw [update_apply, ite_eq_right (not_or.mpr ⟨he',finite x hd⟩), Measure.smul_apply,
+    rw [update_apply, ite_eq_right (not_or.mpr ⟨he',finite x hd⟩), smul_apply,
       smul_eq_mul, withDensity_apply _ hB, mul_comm, ← div_eq_mul_inv] at hx
     exact (mul_le_mul_of_nonneg_left he hε.le).trans
       ((ENNReal.le_div_iff_mul_le (.inl he') (.inl (finite x hd))).mp hx)

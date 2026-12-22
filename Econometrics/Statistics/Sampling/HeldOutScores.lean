@@ -111,7 +111,7 @@ theorem joint_tail_le (P : Measure T) (Q : Measure X) [IsProbabilityMeasure P]
           ext x
           simp [ht]
         simp [hz]
-      · exact (measure_mono (fun _ hx => hx.1)).trans (hSec t ht)
+      · exact (measure_mono (μ := Q) (Set.preimage_mono Set.inter_subset_left)).trans (hSec t ht)
     _ = b := by simp
 
 /-- An independent training and evaluation experiment inherits the conditional

@@ -57,13 +57,13 @@ private theorem residualized_regressor : residualizer intercept * regressor = ce
   ext i j
   fin_cases i <;> fin_cases j <;>
     norm_num [residualizer, scalarInterceptInverse, intercept, regressor, centeredRegressor,
-      Matrix.mul_apply, Matrix.vecMul, dotProduct, Matrix.one_apply, Fin.sum_univ_succ]
+      Matrix.mul_apply, Matrix.vecMul, Matrix.vecHead, Function.swap, dotProduct, Matrix.one_apply, Fin.sum_univ_succ]
 
 private theorem residualized_outcome : residualizer intercept *ᵥ outcome = centeredOutcome := by
   funext i
   fin_cases i <;>
     norm_num [residualizer, scalarInterceptInverse, intercept, outcome, centeredOutcome,
-      Matrix.mul_apply, Matrix.mulVec, Matrix.vecMul, dotProduct, Matrix.one_apply, Fin.sum_univ_succ]
+      Matrix.mul_apply, Matrix.mulVec, Matrix.vecMul, Matrix.vecHead, Function.swap, dotProduct, Matrix.one_apply, Fin.sum_univ_succ]
 
 private theorem ordinaryGram : regressorᵀ * regressor = !![5] := by
   ext i j

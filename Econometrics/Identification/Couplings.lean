@@ -51,8 +51,8 @@ theorem lawMix_real (π ρ : Measure X) [IsFiniteMeasure π] [IsFiniteMeasure ρ
     (s : Set X) (hr : 0 ≤ r) (hr' : r ≤ 1) :
     (lawMix π ρ r).real s = (1-r)*π.real s + r*ρ.real s := by
   rw [lawMix, measureReal_add_apply
-    (by rw [Measure.smul_apply]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _))
-    (by rw [Measure.smul_apply]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)), measureReal_ennreal_smul_apply,
+    (by rw [smul_apply]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _))
+    (by rw [smul_apply]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)), measureReal_ennreal_smul_apply,
     measureReal_ennreal_smul_apply, ENNReal.toReal_ofReal hr,
     ENNReal.toReal_ofReal (sub_nonneg.mpr hr')]
 

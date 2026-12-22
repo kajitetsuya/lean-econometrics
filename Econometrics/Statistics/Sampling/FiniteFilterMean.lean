@@ -78,7 +78,7 @@ theorem boundary_negligible (hid : ∀ i, IdentDistrib (ε i) (ε 0) μ μ)
       (boundary L w ε 0 ω - boundary L w ε n ω)) atTop (fun _ => 0) := by
   let C := ∑ j ∈ L, ‖-w j‖ₑ * ∑ _k ∈ Finset.range (L.sup id - j), eLpNorm (ε 0) 2 μ
   have hc : C ≠ ∞ := by
-    exact (ENNReal.sum_lt_top.mpr fun j _ => ENNReal.mul_lt_top (enorm_lt_top)
+    exact (ENNReal.sum_lt_top.mpr fun j _ => ENNReal.mul_lt_top (eNorm_lt_top)
       (ENNReal.sum_lt_top.mpr fun _ _ => h₂.eLpNorm_ne_top.lt_top)).ne
   apply tendstoInMeasure_coboundary_of_uniform_eLpNorm (boundary L w ε) C hc
   intro n

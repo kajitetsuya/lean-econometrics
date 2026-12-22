@@ -92,7 +92,7 @@ private theorem residual_regressor : shiftDesign.residual controls regressor = !
   simp only [leastSquares, gram, inv_one, Matrix.one_mulVec]
   funext i
   fin_cases i <;>
-    norm_num [regressor, controls, sqrtWeightMatrix, weightedIntercept, Matrix.mulVec, Matrix.vecMul, dotProduct,
+    norm_num [regressor, controls, sqrtWeightMatrix, weightedIntercept, Matrix.mulVec, Matrix.vecMul, Matrix.vecHead, Function.swap, dotProduct,
       Fin.sum_univ_succ]
 
 private theorem residual_response : shiftDesign.residual controls response = ![-8 / 9, -17 / 9, 19 / 9] := by
@@ -100,7 +100,7 @@ private theorem residual_response : shiftDesign.residual controls response = ![-
   simp only [leastSquares, gram, inv_one, Matrix.one_mulVec]
   funext i
   fin_cases i <;>
-    norm_num [response, controls, sqrtWeightMatrix, weightedIntercept, Matrix.mulVec, Matrix.vecMul, dotProduct,
+    norm_num [response, controls, sqrtWeightMatrix, weightedIntercept, Matrix.mulVec, Matrix.vecMul, Matrix.vecHead, Function.swap, dotProduct,
       Fin.sum_univ_succ]
 
 private theorem firstStage : shiftDesign.unitMoment realizedShock (shiftDesign.residual controls regressor) =

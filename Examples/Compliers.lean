@@ -17,7 +17,7 @@ private def coin : Measure Bool := lawMix (Measure.dirac false) (Measure.dirac t
 
 private instance : IsProbabilityMeasure coin := by
   constructor
-  rw [coin, lawMix, Measure.add_apply, Measure.smul_apply, Measure.smul_apply,
+  rw [coin, lawMix, add_apply, smul_apply, smul_apply,
     measure_univ, measure_univ, smul_eq_mul, smul_eq_mul, mul_one, mul_one,
     ← ENNReal.ofReal_add (by norm_num) (by norm_num), sub_add_cancel, ENNReal.ofReal_one]
 
@@ -49,7 +49,7 @@ private def pop (b : Bool) : Population Bool where
   finite _ := by infer_instance
   share := 1/2
   nonneg := by norm_num
-  total := by norm_num [measureReal_def, Measure.smul_apply]
+  total := by norm_num [measureReal_def, smul_apply]
   pair := pair b
   prob := inferInstance
 

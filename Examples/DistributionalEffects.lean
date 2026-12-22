@@ -19,7 +19,7 @@ private theorem fair_mass (s : Set Bool) :
 
 private instance : IsProbabilityMeasure fair := by
   constructor
-  rw [fair, lawMix, Measure.add_apply, Measure.smul_apply, Measure.smul_apply,
+  rw [fair, lawMix, add_apply, smul_apply, smul_apply,
     measure_univ, measure_univ, smul_eq_mul, smul_eq_mul, mul_one, mul_one,
     ← ENNReal.ofReal_add (by norm_num) (by norm_num), sub_add_cancel, ENNReal.ofReal_one]
 

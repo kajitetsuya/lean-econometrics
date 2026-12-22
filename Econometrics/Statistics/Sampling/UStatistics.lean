@@ -758,7 +758,7 @@ theorem statistic_orderOne {n : ℕ} (h : A → ℝ) (X : ℕ → Ω → A) (ω 
       (∑ j ∈ Finset.range n, h (X j ω)) / n := by
   unfold statistic
   have hs :=
-    Fintype.sum_equiv (Equiv.uniqueEmbeddingEquivResult : (Fin 1 ↪ Fin n) ≃ Fin n)
+    Fintype.sum_equiv (Equiv.embeddingUnique : (Fin 1 ↪ Fin n) ≃ Fin n)
       (fun e => h (X (e 0).val ω)) (fun j => h (X j.val ω)) (fun _ => rfl)
   rw [hs, Fin.sum_univ_eq_sum_range (fun j => h (X j ω)), Fintype.card_embedding_eq_of_unique,
     Fintype.card_fin]

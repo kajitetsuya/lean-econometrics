@@ -40,17 +40,15 @@ private theorem disjointBlocks (n : ℕ) :
     | inl j => exact congrArg Sum.inl (Fin.ext h)
     | inr j =>
       change i.val = n + 1 + j.val at h
-      have hi := i.isLt
-      omega
+      exact ((lt_of_lt_of_le i.isLt (Nat.le_add_right _ j.val)).ne h).elim
   | inr i =>
     cases j with
     | inl j =>
       change n + 1 + i.val = j.val at h
-      have hj := j.isLt
-      omega
+      exact ((lt_of_lt_of_le j.isLt (Nat.le_add_right _ i.val)).ne h.symm).elim
     | inr j =>
       change n + 1 + i.val = n + 1 + j.val at h
-      exact congrArg Sum.inr (Fin.ext (by omega))
+      exact congrArg Sum.inr (Fin.ext (Nat.add_left_cancel h))
 
 private theorem fittedScore_memLp (n : ℕ) (train : Fin (n + 1) → Bool) :
     MemLp (fittedScore n train) 2 fairBool := by

@@ -80,7 +80,7 @@ theorem tendstoInDistribution_shiftedMovingAverageMean
   let v : ℝ := Var[innovation 0; μ]
   have hv : 0 ≤ v := variance_nonneg _ _
   have hVariance : NNReal.mk ((Real.sqrt v) ^ 2) (sq_nonneg _) = v.toNNReal :=
-    Subtype.ext ((Real.sq_sqrt hv).trans (Real.coe_toNNReal v hv).symm)
+    NNReal.eq ((Real.sq_sqrt hv).trans (Real.coe_toNNReal v hv).symm)
   have law := gaussianReal_const_mul (HasLaw.id (μ := gaussianReal 0 1)) (Real.sqrt v)
   rw [mul_zero, mul_one, hVariance] at law
   simpa only [normalized_shiftedScoreMean, v, id_eq] using

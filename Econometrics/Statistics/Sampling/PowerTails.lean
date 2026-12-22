@@ -54,7 +54,7 @@ theorem probability (ha : 0 < α) : IsProbabilityMeasure (symmetricPareto α) :=
   have h : IsProbabilityMeasure ((radial α).map (fun x => -x)) :=
     (Measure.isProbabilityMeasure_map_iff measurable_neg.aemeasurable).mpr inferInstance
   constructor
-  rw [symmetricPareto,Measure.smul_apply,smul_eq_mul,Measure.add_apply,measure_univ,
+  rw [symmetricPareto,smul_apply,smul_eq_mul,add_apply,measure_univ,
     measure_univ,one_add_one_eq_two,ENNReal.div_mul_cancel (by norm_num) (by simp)]
 
 private theorem nonneg (α : ℝ) : 0 ≤ loss α :=

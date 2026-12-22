@@ -31,7 +31,7 @@ example : identifiedSet (fun x : ℝ => x = 0) (fun _ => ()) id () ⊂
 theorem halfOpen : closure (Ico (0 : ℝ) 1) = Icc 0 1 := by
   refine closure_eq_Icc_of_sharp (S := Ico (0 : ℝ) 1) inferInstance ⟨0, le_rfl, zero_lt_one⟩ ?_ ?_
   · exact IsLeast.isGLB ⟨⟨le_rfl, zero_lt_one⟩, fun _ hx => hx.1⟩
-  · apply (isLUB_iff_approx (fun _ hx => hx.2.le)).mpr
+  · apply (isLUB_iff_approx (S := Ico (0 : ℝ) 1) (u := 1) (fun _ hx => hx.2.le)).mpr
     intro ε he
     exact ⟨max 0 (1 - ε/2), ⟨le_max_left _ _, max_lt zero_lt_one (by linarith)⟩,
       lt_max_of_lt_right (by linarith)⟩

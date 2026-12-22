@@ -73,7 +73,7 @@ theorem centralSequence_clt (D : QuadraticMeanDifferentiable E θ₀ s) (X : ℕ
       (fun _ ↦ P) (multivariateGaussian (0 : EuclideanSpace ℝ (Fin d)) (informationMatrix E θ₀ s)) := by
   let G := multivariateGaussian (0 : EuclideanSpace ℝ (Fin d)) (informationMatrix E θ₀ s)
   let C := fun n z ↦ WithLp.toLp 2 (centralSequence s X n z)
-  apply TendstoInDistribution.of_inner (P' := G) measurable_id.aemeasurable
+  apply MeasureTheory.TendstoInDistribution.of_inner (P' := G) measurable_id.aemeasurable
   · intro n
     apply (MeasurableEquiv.toLp 2 (Fin d → ℝ)).measurable.comp_aemeasurable
     apply aemeasurable_pi_iff.2
@@ -102,8 +102,8 @@ theorem centralSequence_clt (D : QuadraticMeanDifferentiable E θ₀ s) (X : ℕ
       simp [PiLp.inner_apply, h, C, mul_comm, RCLike.inner_apply]
     refine ⟨fun n ↦ (hclt.forall_aemeasurable n).congr
       (Eventually.of_forall (fun z ↦ (heq n z).symm)), f.continuous.measurable.aemeasurable, ?_⟩
-    have hp : (⟨G.map f, inferInstance⟩ : ProbabilityMeasure ℝ) =
-        ⟨(gaussianReal 0 (directionalInformation E θ₀ s h).toNNReal).map id, inferInstance⟩ := by
+    have hp : (G.map f).toProbabilityMeasure =
+        ((gaussianReal 0 (directionalInformation E θ₀ s h).toNNReal).map id).toProbabilityMeasure := by
       apply Subtype.ext
       exact hG.trans Measure.map_id.symm
     rw [hp]

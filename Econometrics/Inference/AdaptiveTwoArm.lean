@@ -330,7 +330,7 @@ theorem worked_limit :
     TendstoInDistribution (fun (n : ℕ) ω => Real.sqrt n * (D.estimate n ω - 2))
       atTop (fun z : ℝ => Real.sqrt (4 / 3) * z) (fun _ => μ) (gaussianReal 0 1) := by
   have hV : NNReal.mk ((Real.sqrt (4 / 3)) ^ 2) (sq_nonneg _) = 4 / 3 :=
-    Subtype.ext (show (Real.sqrt (4 / 3)) ^ 2 = 4 / 3 from Real.sq_sqrt (by norm_num))
+    NNReal.eq (show (Real.sqrt (4 / 3)) ^ 2 = 4 / 3 from Real.sq_sqrt (by norm_num))
   have hZ := gaussianReal_const_mul (HasLaw.id (μ := gaussianReal 0 1)) (Real.sqrt (4 / 3))
   rw [mul_zero, mul_one, hV] at hZ
   exact (MartingaleArray.terminal_tendstoInDistribution _ (D.workedRow_stabilizes hswitch)

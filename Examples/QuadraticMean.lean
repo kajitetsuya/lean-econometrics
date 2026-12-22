@@ -130,7 +130,7 @@ private def binaryDQM : QuadraticMeanDifferentiable binary 0 score where
     simp only [Pi.smul_apply, smul_eq_mul]
     rw [hbt, hbf]
     cases b <;> simp [directionalScore, score, signal, root, indicator]
-    all_goals ring
+    ring
 
 private theorem binary_law_at_zero : binary.law 0 = reference := by
   have h : binary.density 0 = (1 : Bool → ℝ≥0∞) := by

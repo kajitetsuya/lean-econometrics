@@ -170,7 +170,7 @@ theorem criterion_eq_empirical {Ω : Type*} (Z : ℕ → Ω → Record) (n : ℕ
   intro i _
   rcases Z i ω with ⟨x,y⟩
   cases x <;> cases y <;>
-    simp [cellLog,bernoulliCriterion,groupIndicator,successIndicator,Fintype.sum_bool]
+    simp [cellLog,bernoulliCriterion,groupIndicator,successIndicator]
 
 section Sampling
 
@@ -183,7 +183,7 @@ noncomputable def benchmarkLaw : Measure Record := (4 : ℝ≥0∞)⁻¹ • Mea
 
 instance : IsProbabilityMeasure benchmarkLaw where
   measure_univ := by
-    rw [benchmarkLaw, Measure.smul_apply, ← Finset.coe_univ,
+    rw [benchmarkLaw, smul_apply, ← Finset.coe_univ,
       Measure.count_apply_finset, Finset.card_univ, Fintype.card_prod, Fintype.card_bool]
     norm_num
     exact ENNReal.inv_mul_cancel (by norm_num) (by simp)
@@ -645,8 +645,8 @@ theorem slopeInterval_coverage {K : ℝ} (hK : 0 < K) (hi : iIndepFun Z μ)
       atTop (fun z : ℝ => 2 * z) (fun _ => μ) (gaussianReal 0 1) := by
     have h := slope_clt hK hi hLaw hZ
     refine ⟨by simpa using h.forall_aemeasurable, hGauss.aemeasurable, ?_⟩
-    have hm : (⟨(gaussianReal 0 1).map (fun z : ℝ => 2*z), inferInstance⟩ : ProbabilityMeasure ℝ) =
-        ⟨(gaussianReal 0 4).map id, inferInstance⟩ := by
+    have hm : ((gaussianReal 0 1).map (fun z : ℝ => 2*z)).toProbabilityMeasure =
+        ((gaussianReal 0 4).map id).toProbabilityMeasure := by
       apply Subtype.ext
       simpa using hGauss.map_eq
     rw [hm]

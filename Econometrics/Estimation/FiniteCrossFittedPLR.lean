@@ -95,8 +95,8 @@ theorem learnedLocationScore_coverage (obs : ℕ → Ω → Bool × Bool)
         ((intercept - 1) + (intercept + 1)) / 2 := by
       apply midrange_eq_of_endpoints
       · intro i
-        constructor <;> cases (rows i).2 <;> norm_num [sign] 
-        all_goals linarith
+        constructor <;> cases (rows i).2 <;> norm_num [sign]
+        linarith
       · obtain ⟨i, hi⟩ := present false
         exact ⟨i, by simp [hi, sign, sub_eq_add_neg]⟩
       · obtain ⟨j, hj⟩ := present true

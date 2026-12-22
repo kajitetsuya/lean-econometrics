@@ -420,7 +420,7 @@ theorem bartlettSampleLag_movingAverage_meanCorrection
   rw [hf]
   apply (lpNorm_sub_le (hpAA.const_smul c) (by norm_num)).trans
   apply (add_le_add le_rfl (lpNorm_add_le hpAL (by norm_num))).trans
-  rw [lpNorm_const_smul, coe_nnnorm, Real.norm_eq_abs, abs_of_nonneg hc₀]
+  rw [lpNorm_const_smul, coe_nnNorm, Real.norm_eq_abs, abs_of_nonneg hc₀]
   have hFirst : c * lpNorm (A * A) 2 μ ≤ K / Real.sqrt n * M :=
     (mul_le_of_le_one_left lpNorm_nonneg hc₁).trans hErrA
   have he : 3 * M * K / Real.sqrt n = 3 * (K / Real.sqrt n * M) := by ring

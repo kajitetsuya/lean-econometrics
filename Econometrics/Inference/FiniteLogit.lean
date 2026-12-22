@@ -290,7 +290,7 @@ theorem normalizedMoment_clt (mass : X → ℝ) (hm : ∀ x, 0 < mass x) (hMass 
   let C := fun n ω => WithLp.toLp 2 (normalizedMoment W features θ n ω)
   have hI : I.PosSemidef := (information_posDef features mass hm hSpan θ).posSemidef
   have h : TendstoInDistribution C atTop id (fun _ => μ) G := by
-    apply TendstoInDistribution.of_inner (P' := G) measurable_id.aemeasurable
+    apply MeasureTheory.TendstoInDistribution.of_inner (P' := G) measurable_id.aemeasurable
     · intro n
       apply (MeasurableEquiv.toLp 2 (K → ℝ)).measurable.comp_aemeasurable
       apply aemeasurable_pi_iff.2
@@ -557,11 +557,11 @@ theorem iid_fit_limit (mass : X → ℝ) (hm : ∀ x, 0 < mass x) (hMass : (∑ 
   let θC : C := ⟨θ,interior_subset hInterior⟩
   let _ : CompactSpace C := isCompact_iff_compactSpace.mp hCompact
   have hPos := information_posDef features mass hm hSpan θ
-  have hEstm (n : ℕ) : Measurable (est n) := measurable_subtype_coe.comp (hFit n)
+  have hEstm (n : ℕ) : Measurable (est n) := measurable_subtypeVal.comp (hFit n)
   have hConsSub : TendstoInMeasure μ fit atTop (fun _ => θC) := by
     let ind (a : C) := index features a
     have hc (x : X) : Continuous (fun a : C => ind a x) :=
-      (continuous_index features x).comp continuous_subtype_val
+      (continuous_index features x).comp continuous_subtypeVal
     have hi' : Function.Injective ind := hSpan.comp Subtype.val_injective
     exact iid_fit_consistent mass hm hMass ind hc hi' θC W hW hi hLaw fit
       (fun n => ae_of_all _ fun ω => by
@@ -571,7 +571,7 @@ theorem iid_fit_limit (mass : X → ℝ) (hm : ∀ x, 0 < mass x) (hMass : (∑ 
         rw [criterion_frequencies,criterion_frequencies] at h
         exact h)
   have hCons : TendstoInMeasure μ est atTop (fun _ => θ) :=
-    tendstoInMeasure_continuousAt_const hConsSub continuous_subtype_val.continuousAt
+    tendstoInMeasure_continuousAt_const hConsSub continuous_subtypeVal.continuousAt
   have hp : TendstoInMeasure μ (frequencies W) atTop (fun _ => p) :=
     tendstoInMeasure_of_tendsto_ae (fun n => (frequencies_measurable hW n).aestronglyMeasurable)
       (frequencies_tendsto_ae mass (fun x => (hm x).le) hMass features θ hi hLaw)
@@ -682,7 +682,7 @@ theorem iid_fit_contrast_coverage (mass : X → ℝ) (hm : ∀ x, 0 < mass x) (h
   have hInfoM : Measurable info := (continuous_information features).measurable
   have hMap : Measurable (fun z => (info z)⁻¹) := hMInv.comp hInfoM
   have hArgM (n : ℕ) : Measurable (fun ω => (frequencies W n ω,est n ω)) :=
-    (frequencies_measurable hW n).prodMk (measurable_subtype_coe.comp (hFit n))
+    (frequencies_measurable hW n).prodMk (measurable_subtypeVal.comp (hFit n))
   have hFitM (n : ℕ) : Measurable (fun ω => (fittedInformation W features est n ω)⁻¹) :=
     by
       change Measurable ((fun z => (info z)⁻¹) ∘ (fun ω => (frequencies W n ω,est n ω)))

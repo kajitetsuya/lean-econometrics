@@ -35,7 +35,7 @@ theorem L_prod (t : ℝ) (n : ℕ) (ω : Ω) :
   simp_rw [Finset.prod_div_distrib, ← Real.exp_sum, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin, ← Finset.mul_sum]
   rw [Fin.sum_univ_eq_sum_range (fun i => S (obs i ω)), L, Real.exp_sub,
-    Real.exp_nat_mul, Real.exp_log (Z_pos _)]
+    Real.exp_natCast_mul, Real.exp_log (Z_pos _)]
   unfold delta
   ring_nf
 

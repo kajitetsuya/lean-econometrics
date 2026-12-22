@@ -29,7 +29,6 @@ theorem ConsistentInArm.inter_eq {μ : Measure Ω} {d : Ω → D} {a : D} {y v :
   apply measure_congr
   filter_upwards [hc] with ω hw
   simp only [mem_inter_iff, mem_preimage]
-  apply propext
   exact and_congr_right fun hb => by rw [hw (hB hb)]
 
 variable [MeasurableSingletonClass D]

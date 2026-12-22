@@ -32,7 +32,8 @@ def samples : Filter (Σ i, (D i).Ω) where
   sets_of_superset := by
     intro A B h hs ε hε
     filter_upwards [h ε hε] with i hi
-    exact lt_of_le_of_lt (measureReal_mono (fun _ hw ha => hw (hs ha))) hi
+    refine lt_of_le_of_lt (measureReal_mono ?_ (measure_ne_top _ _)) hi
+    exact fun _ hw ha => hw (hs ha)
   inter_sets := by
     intro A B h g ε hε
     filter_upwards [h _ (half_pos hε), g _ (half_pos hε)] with i ha hb

@@ -36,10 +36,17 @@ noncomputable def movingAverageLRV (score : ℕ → Ω → ℝ) (n : ℕ) (ω : 
     scoreSampleMean (evenScores score) (n / 2) ω ^ 2)
 
 /-- Every selected score index lies in the observed prefix. -/
-theorem evenScore_index_lt {j n : ℕ} (hj : j < n / 2) : 2 * j < n := by omega
+theorem evenScore_index_lt {j n : ℕ} (hj : j < n / 2) : 2 * j < n := by
+  have h := Nat.div_mul_le_self n 2
+  rw [Nat.mul_comm] at h
+  exact lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left hj (by decide)) h
 
 /-- The second innovation used by each selected score is also before index `n`. -/
-theorem evenScore_nextInnovation_index_lt {j n : ℕ} (hj : j < n / 2) : 2 * j + 1 < n := by omega
+theorem evenScore_nextInnovation_index_lt {j n : ℕ} (hj : j < n / 2) : 2 * j + 1 < n := by
+  calc
+    2 * j + 1 < 2 * (j + 1) := by rw [Nat.mul_succ]; exact Nat.lt_succ_self _
+    _ ≤ 2 * (n / 2) := Nat.mul_le_mul_left 2 hj
+    _ ≤ n := by rw [Nat.mul_comm]; exact Nat.div_mul_le_self n 2
 
 /-- Changing scores outside the observed prefix leaves the estimator unchanged. -/
 theorem movingAverageLRV_congr_prefix (score score' : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω)

@@ -174,7 +174,7 @@ theorem mean_clt (h : Innovations ε μ) (hb : 1+b ≠ 0) :
     rw [div_pow, Real.sq_sqrt (show 0 ≤ lrv b v from mul_nonneg (sq_nonneg _) hv), lrv,
       mul_div_cancel_left₀ _ (pow_ne_zero 2 hb)]
   have hv' : NNReal.mk (c^2) (sq_nonneg _) = v.toNNReal :=
-    Subtype.ext (hc.trans (Real.coe_toNNReal v hv).symm)
+    NNReal.eq (hc.trans (Real.coe_toNNReal v hv).symm)
   have hz := gaussianReal_const_mul (HasLaw.id (μ := gaussianReal 0 1)) c
   rw [mul_zero, mul_one, hv'] at hz
   have he : (1+b)*c = Real.sqrt (lrv b v) := mul_div_cancel₀ _ hb

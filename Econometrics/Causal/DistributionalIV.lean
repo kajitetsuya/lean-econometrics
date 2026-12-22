@@ -75,7 +75,7 @@ theorem diagonal (d : Bool) (s : Set Y) :
   have := m.finite d
   have := marginal_prob m d
   rw [arm_observe, cell, ite_eq_left rfl, measureReal_add_apply (measure_ne_top _ _)
-    (by rw [Measure.smul_apply]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)),
+    (by rw [smul_apply]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)),
     measureReal_ennreal_smul_apply, ENNReal.toReal_ofReal m.nonneg]
 
 theorem off_diagonal (d : Bool) :

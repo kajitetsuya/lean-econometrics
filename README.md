@@ -13,7 +13,7 @@ lake build Econometrics.Identification.IdentifiedSet
 lake env lean Quickstart.lean
 ```
 
-The first build fetches dependencies. On a fresh standalone checkout, `lake exe cache get` can download Mathlib build artifacts before building. The pinned versions are Lean 4.35.0 and [Mathlib 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679).
+The first build fetches dependencies. On a fresh standalone checkout, `lake exe cache get` can download Mathlib build artifacts before building. The pinned versions are Lean 4.37.1 and [Mathlib 58f6e1a](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
 
 For the full library and examples, run
 
@@ -53,7 +53,7 @@ Each file below is a standalone client. After the full build, use `lake env lean
 
 ## Explore the library
 
-The [module index](docs/Modules.md) links every library module and example. The [guide to assumptions](docs/Scope.md) distinguishes general theorems from worked models. See also the [credits](CREDITS.md) and [citation metadata](CITATION.cff).
+The [module index](docs/Modules.md) links every library module and example. The [guide to assumptions](docs/Scope.md) distinguishes general theorems from worked models. See also the [changes](CHANGELOG.md), [credits](CREDITS.md), and [citation metadata](CITATION.cff).
 
 This is an independent research library. Selected definitions and results are candidates for discussion on the [MathEconLib econometrics roadmap](https://github.com/matheconlib/matheconlib/issues/914). MathEconLib is not a dependency. The interfaces may change as applications develop.
 

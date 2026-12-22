@@ -38,7 +38,7 @@ theorem residual_orthogonal (hX : MemLp X 2 P) (hY : MemLp Y 2 P)
   have hscaled : MemLp (fun ω ↦ gain P X Y * Y ω) 2 P := hY.const_mul _
   rw [covariance_fun_sub_left hX hscaled hY, covariance_const_mul_left,
     covariance_self hY.aemeasurable, gain]
-  field_simp <;> ring
+  field_simp; ring
 
 theorem residual_variance (hX : MemLp X 2 P) (hY : MemLp Y 2 P)
     (hv : Var[Y; P] ≠ 0) :
@@ -48,7 +48,7 @@ theorem residual_variance (hX : MemLp X 2 P) (hY : MemLp Y 2 P)
       X - (fun ω ↦ gain P X Y * Y ω) from rfl,
     variance_sub hX hscaled, variance_const_mul, covariance_const_mul_right, gain,
     updatedVariance]
-  field_simp <;> ring
+  field_simp; ring
 
 /-- Exact loss decomposition among affine predictors, parameterized by the
 predicted mean and the slope on the centered observation. -/
@@ -85,7 +85,7 @@ theorem affine_risk_decomposition (hX : MemLp X 2 P) (hY : MemLp Y 2 P)
     simpa [C] using (eq_add_of_sub_eq (Eq.symm hv'))
   rw [congrArg (fun f : Ω → ℝ ↦ ∫ ω, f ω ^ 2 ∂P) he, hnorm, hm, hvar,
     updatedVariance, gain]
-  field_simp <;> ring
+  field_simp; ring
 
 /-- The covariance gain and prior mean minimize mean squared error. -/
 theorem estimate_minimizes (hX : MemLp X 2 P) (hY : MemLp Y 2 P)
@@ -149,7 +149,7 @@ theorem gaussian_update_joint (h : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P)
     hT.aemeasurable.map_map_of_aemeasurable hpair.aemeasurable]
   congr 1
   funext ω
-  simp only [Function.comp_apply, T, R, sub_add_cancel]
+  simp only [Function.comp_apply, T, sub_add_cancel]
 
 /-- The shifted residual law gives the conditional state mean and covariance as
 the parameters of an actual real Gaussian law for each observation value. -/
@@ -282,7 +282,7 @@ theorem reset_state_space_disintegration {n : ℕ} {W V : Fin n → Ω → ℝ}
     rw [hlocal.2.variance_eq, variance_id_gaussianReal]
     exact_mod_cast hs i
   rw [gaussian_update_joint hlocal.1 hv, hlocal.2.map_eq,
-    gaussianReal_of_var_ne_zero _ (hs i)] <;> simp
+    gaussianReal_of_var_ne_zero _ (hs i)]; simp
 
 end Econometrics.Statistics.ScalarKalman
 

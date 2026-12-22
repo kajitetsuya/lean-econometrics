@@ -144,7 +144,7 @@ theorem integral_eq_of_conditionalExpectation_eq (law : FiniteJointLaw Z W)
   · have hrow := congrFun heq (⟨z, hz⟩ : law.ZSupport)
     change (∑ w, law.mass z w * law.extend h₁ w) / law.zMass z =
       (∑ w, law.mass z w * law.extend h₂ w) / law.zMass z at hrow
-    exact (div_left_inj' hz.ne').mp hrow
+    exact (div_left_inj₀ hz.ne').mp hrow
   · simp [law.mass_eq_zero_of_not_pos_zMass hz]
 
 /-- Given a compatible bridge, a linear target is identified exactly when it annihilates

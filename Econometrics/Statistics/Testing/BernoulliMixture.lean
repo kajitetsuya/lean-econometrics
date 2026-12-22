@@ -162,7 +162,7 @@ theorem bernoulliMixture_supermartingale [IsProbabilityMeasure μ] {weights q : 
     simp [bernoulliMixture, Z, Finset.sum_apply]
   rw [heq (n + 1), heq n]
   refine (condExp_finsetSum (fun j _ => (hZ j).integrable (n + 1)) (ℱ n)).le.trans ?_
-  filter_upwards [eventually_all.mpr fun j : J => (hZ j).2.1 n (n + 1) n.le_succ] with ω hω
+  filter_upwards [eventually_all.mpr fun j : J => (hZ j).condExp_ae_le n.le_succ] with ω hω
   simpa only [Finset.sum_apply] using Finset.sum_le_sum (fun j _ => hω j)
 
 /-- The Bernoulli confidence sequence inherits the simultaneous bound from mixture inversion. -/

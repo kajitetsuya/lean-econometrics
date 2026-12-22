@@ -126,7 +126,7 @@ theorem observe_eq_recorded (e : Design) {Z D : Ω → Bool} {V : Ω → Y}
   ext s hs
   have hz' := measurableSet_singleton z
   have hb := measurableSet_singleton b
-  rw [observe, cell_eq, Measure.smul_apply, smul_eq_mul, Measure.map_apply (r.hy b) hs,
+  rw [observe, cell_eq, smul_apply, smul_eq_mul, Measure.map_apply (r.hy b) hs,
     Measure.restrict_apply (r.hy b hs), recorded, Measure.map_apply hv hs,
     Measure.restrict_apply (hv hs), ← hl, Measure.map_apply hz hz']
   have hind := (hi z b).measure_inter_preimage_eq_mul _ _ hz' (hb.prod hs)

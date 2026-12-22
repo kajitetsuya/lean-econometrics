@@ -169,7 +169,7 @@ theorem clt {v : ℝ≥0}
     TendstoInDistribution (fun (n : ℕ) ω => Real.sqrt n * average X n ω)
       atTop (fun z : ℝ => Real.sqrt v * z) (fun _ => μ) (gaussianReal 0 1) := by
   have he : NNReal.mk ((Real.sqrt (v : ℝ)) ^ 2) (sq_nonneg _) = v :=
-    Subtype.ext (Real.sq_sqrt v.coe_nonneg)
+    NNReal.eq (Real.sq_sqrt v.coe_nonneg)
   have hg := gaussianReal_const_mul (HasLaw.id (μ := gaussianReal 0 1)) (Real.sqrt (v : ℝ))
   rw [mul_zero, mul_one, he] at hg
   refine (MartingaleArray.terminal_tendstoInDistribution _ (h.stabilizes hq)
