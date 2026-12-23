@@ -11,4 +11,4 @@ If you also use [EmpiricalProcess](https://github.com/kajitetsuya/lean-empirical
 
 ## 0.1.0
 
-The first public version, on Lean 4.35.0 (commit `ff140bc`). It was not tagged.
+The first public version, on Lean 4.35.0 (commit `ff140bc`).
