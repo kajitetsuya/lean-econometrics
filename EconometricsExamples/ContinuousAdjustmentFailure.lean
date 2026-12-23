@@ -1,6 +1,6 @@
 module
 
-public import Examples.ContinuousAdjustmentLaw
+public import EconometricsExamples.ContinuousAdjustmentLaw
 public import Econometrics.Causal.MeanAdjustment
 public import Econometrics.Identification.IdentifiedSet
 

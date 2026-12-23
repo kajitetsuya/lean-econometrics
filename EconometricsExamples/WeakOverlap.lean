@@ -1,6 +1,6 @@
 module
 
-import Examples.ContinuousAdjustmentLaw
+import EconometricsExamples.ContinuousAdjustmentLaw
 import Econometrics.Causal.WeakOverlap
 import Mathlib.Tactic.Linarith
 

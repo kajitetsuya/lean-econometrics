@@ -1,6 +1,6 @@
 module
 
-public import Examples.ContinuousAdjustmentLaw
+public import EconometricsExamples.ContinuousAdjustmentLaw
 public import Econometrics.Causal.MeanAdjustment
 
 /-! # Conditional treatment probability in the continuous design -/

@@ -1,6 +1,6 @@
 module
 
-import Examples.ContinuousAdjustmentFailure
+import EconometricsExamples.ContinuousAdjustmentFailure
 import Econometrics.Causal.MeanSelection
 
 /-! # Standardizing on the supported part of a deterministic policy -/

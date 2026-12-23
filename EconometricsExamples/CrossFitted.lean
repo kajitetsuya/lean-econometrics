@@ -1,7 +1,7 @@
 module
 
 import Econometrics.Estimation.CrossFittedATE
-import Examples.CrossFittedPLR
+import EconometricsExamples.CrossFittedPLR
 
 open Filter MeasureTheory ProbabilityTheory
 open Econometrics.Estimation.CrossFitted Econometrics.Estimation.ScoreRecovery

@@ -277,87 +277,87 @@ Choose a file below or import the whole library with `import Econometrics`. Exam
 
 | Import | Topic |
 |---|---|
-| [`Examples.AdaptiveBernoulliExperiment`](../Examples/AdaptiveBernoulliExperiment.lean) | A realized adaptive two-arm experiment |
-| [`Examples.AdaptiveTwoArm`](../Examples/AdaptiveTwoArm.lean) | A two-arm policy that reacts to the previous assignment |
-| [`Examples.Adjustment`](../Examples/Adjustment.lean) | Finite adjustment with and without overlap |
-| [`Examples.AndersonRubin`](../Examples/AndersonRubin.lean) | Exact Anderson–Rubin coverage in a small fixed design |
-| [`Examples.ApproximateDistance`](../Examples/ApproximateDistance.lean) | Minimum distance for a fold of the population mean |
-| [`Examples.ApproximateSinh`](../Examples/ApproximateSinh.lean) | A nonlinear approximate estimating equation under a fair-sign sample law |
-| [`Examples.Attrition`](../Examples/Attrition.lean) | Attrition |
-| [`Examples.BartlettPredictiveAccuracy`](../Examples/BartlettPredictiveAccuracy.lean) | Forecast comparison with serially correlated losses |
-| [`Examples.BernoulliMixture`](../Examples/BernoulliMixture.lean) | A two-component mixture along two successes |
-| [`Examples.BinaryIVBounds`](../Examples/BinaryIVBounds.lean) | A sharp nontrivial binary-IV interval |
-| [`Examples.BinaryLATE`](../Examples/BinaryLATE.lean) | Random encouragement with noncompliance |
-| [`Examples.BinaryLogit`](../Examples/BinaryLogit.lean) | Binary Logit |
-| [`Examples.BoundedMartingale`](../Examples/BoundedMartingale.lean) | Zero-variance boundary and checks for the reversal policy |
-| [`Examples.CausalDesigns`](../Examples/CausalDesigns.lean) | Three designs using profile-indexed potential outcomes |
-| [`Examples.ChangingExperiments`](../Examples/ChangingExperiments.lean) | A boundary transformation on increasing samples |
-| [`Examples.CompleteRandomization`](../Examples/CompleteRandomization.lean) | Completely randomized trials |
-| [`Examples.Compliers`](../Examples/Compliers.lean) | Noncompliance with the same data and different individual gains |
-| [`Examples.ConditionalMoments`](../Examples/ConditionalMoments.lean) | Conditional averaging and bridge identification |
-| [`Examples.ContinuousATE`](../Examples/ContinuousATE.lean) | Standardization and weighting in the continuous design |
-| [`Examples.ContinuousAdjustment`](../Examples/ContinuousAdjustment.lean) | Conditional treatment probability in the continuous design |
-| [`Examples.ContinuousAdjustmentFailure`](../Examples/ContinuousAdjustmentFailure.lean) | Failure of positivity with a continuous covariate |
-| [`Examples.ContinuousAdjustmentLaw`](../Examples/ContinuousAdjustmentLaw.lean) | Selection on a continuous covariate in a product of two uniform laws |
-| [`Examples.CovarianceRange`](../Examples/CovarianceRange.lean) | The diagonal bound and a persistent common shock |
-| [`Examples.CrossFitted`](../Examples/CrossFitted.lean) | Cross Fitted |
-| [`Examples.CrossFittedPLR`](../Examples/CrossFittedPLR.lean) | Cross Fitted PLR |
-| [`Examples.DependentScores`](../Examples/DependentScores.lean) | A mean interval for serially dependent scores |
-| [`Examples.DiscreteSurvival`](../Examples/DiscreteSurvival.lean) | Discrete Survival |
-| [`Examples.DistributionalEffects`](../Examples/DistributionalEffects.lean) | A population with the same two marginals and different winner shares |
-| [`Examples.DoublyRobust`](../Examples/DoublyRobust.lean) | Weighting and augmentation with fallible nuisance functions |
-| [`Examples.ExchangeableRanks`](../Examples/ExchangeableRanks.lean) | Four exchangeable scores |
-| [`Examples.ExposureVariance`](../Examples/ExposureVariance.lean) | Signed exposure variance with and without joint exposure |
-| [`Examples.Extremum`](../Examples/Extremum.lean) | Approximate extremum estimation on a two-point grid |
-| [`Examples.FeasibleMovingAverage`](../Examples/FeasibleMovingAverage.lean) | Feasible coverage with innovation variance four |
-| [`Examples.Filtering`](../Examples/Filtering.lean) | Filtering |
-| [`Examples.FiniteMeanBridge`](../Examples/FiniteMeanBridge.lean) | Checking the observed-law standardization interface on finite response tables |
-| [`Examples.FinitePolicy`](../Examples/FinitePolicy.lean) | Finite Policy |
-| [`Examples.FiniteSufficiency`](../Examples/FiniteSufficiency.lean) | Finite Sufficiency |
-| [`Examples.FrischWaughLovell`](../Examples/FrischWaughLovell.lean) | Partialling out an intercept |
-| [`Examples.GMM`](../Examples/GMM.lean) | GMM |
-| [`Examples.HeldOutScores`](../Examples/HeldOutScores.lean) | A held-out fold from one i.i.d. sequence |
-| [`Examples.IdentifiedSet`](../Examples/IdentifiedSet.lean) | Identification with a deterministic treated outcome |
-| [`Examples.InterventionalMediation`](../Examples/InterventionalMediation.lean) | Interventional Mediation |
-| [`Examples.LinearMoments`](../Examples/LinearMoments.lean) | Identification in a rank-deficient linear moment model |
-| [`Examples.LinearTimeSeries`](../Examples/LinearTimeSeries.lean) | Linear time-series examples |
-| [`Examples.LocalEstimation`](../Examples/LocalEstimation.lean) | Consistency without a global uniform law |
-| [`Examples.LocalOverlap`](../Examples/LocalOverlap.lean) | Standardizing on the supported part of a deterministic policy |
-| [`Examples.LogitEfficientScore`](../Examples/LogitEfficientScore.lean) | Logit Efficient Score |
-| [`Examples.LogitLikelihoodRatio`](../Examples/LogitLikelihoodRatio.lean) | Logit Likelihood Ratio |
-| [`Examples.LongitudinalPolicy`](../Examples/LongitudinalPolicy.lean) | Longitudinal Policy |
-| [`Examples.MAOne`](../Examples/MAOne.lean) | An unequal-weight moving average and the zero-sum boundary |
-| [`Examples.ManyShock`](../Examples/ManyShock.lean) | A triangular shift-share design with unequal exposure |
-| [`Examples.MarginalIdentification`](../Examples/MarginalIdentification.lean) | Missing support can destroy identification under randomization |
-| [`Examples.MartingaleArray`](../Examples/MartingaleArray.lean) | A serially dependent martingale difference with predictable scale |
-| [`Examples.MatchedPairSensitivity`](../Examples/MatchedPairSensitivity.lean) | Matched Pair Sensitivity |
-| [`Examples.MeasurementError`](../Examples/MeasurementError.lean) | Measurement Error |
-| [`Examples.Network`](../Examples/Network.lean) | Network |
-| [`Examples.Normalization`](../Examples/Normalization.lean) | Rescaling on feasible and impossible fibers |
-| [`Examples.Overidentification`](../Examples/Overidentification.lean) | Overidentification |
-| [`Examples.PanelConsistency`](../Examples/PanelConsistency.lean) | Consistency with dependence within a two-date panel |
-| [`Examples.PanelWithin`](../Examples/PanelWithin.lean) | A balanced panel with one unit and two dates |
-| [`Examples.PartiallyLinear`](../Examples/PartiallyLinear.lean) | Partially Linear |
-| [`Examples.PeerEffects`](../Examples/PeerEffects.lean) | Peer Effects |
-| [`Examples.ProductExperiment`](../Examples/ProductExperiment.lean) | Product Experiment |
-| [`Examples.ProxyBridge`](../Examples/ProxyBridge.lean) | A proxy bridge with binary latent confounding |
-| [`Examples.QuadraticMean`](../Examples/QuadraticMean.lean) | Quadratic Mean |
-| [`Examples.QuasiLikelihood`](../Examples/QuasiLikelihood.lean) | An explicit product-law client for misspecified Gaussian location |
-| [`Examples.RegressionDiscontinuity`](../Examples/RegressionDiscontinuity.lean) | Regression Discontinuity |
-| [`Examples.RegularIV`](../Examples/RegularIV.lean) | Regular IV confidence intervals |
-| [`Examples.ReversalDesign`](../Examples/ReversalDesign.lean) | Realizing the reversal experiment with independent biased coins |
-| [`Examples.SaturationSpillover`](../Examples/SaturationSpillover.lean) | Saturation Spillover |
-| [`Examples.SequentialInversion`](../Examples/SequentialInversion.lean) | Retention up to the first rejected time |
-| [`Examples.SharpBounds`](../Examples/SharpBounds.lean) | Sharpness regression tests and the cost of dropping a restriction |
-| [`Examples.SharpNull`](../Examples/SharpNull.lean) | Sharp Null |
-| [`Examples.ShiftShareIV`](../Examples/ShiftShareIV.lean) | Weighted shift-share IV and correlated shock assignment |
-| [`Examples.SplitConformal`](../Examples/SplitConformal.lean) | Absolute residuals from a fitted intercept |
-| [`Examples.StaggeredDiD`](../Examples/StaggeredDiD.lean) | Two adoption cohorts and a never-treated cohort |
-| [`Examples.StaggeredDiDAggregation`](../Examples/StaggeredDiDAggregation.lean) | Event-time aggregation with a changing cohort set |
-| [`Examples.SurveyTotal`](../Examples/SurveyTotal.lean) | A two-of-three unequal-probability survey |
-| [`Examples.SyntheticControl`](../Examples/SyntheticControl.lean) | Synthetic Control |
-| [`Examples.TrialTransport`](../Examples/TrialTransport.lean) | Trial Transport |
-| [`Examples.TwoSampleMoments`](../Examples/TwoSampleMoments.lean) | Two Sample Moments |
-| [`Examples.TwoStep`](../Examples/TwoStep.lean) | Two Step |
-| [`Examples.UStatistics`](../Examples/UStatistics.lean) | The sample variance kernel for binary observations |
-| [`Examples.WeakOverlap`](../Examples/WeakOverlap.lean) | A propensity that approaches zero |
+| [`EconometricsExamples.AdaptiveBernoulliExperiment`](../EconometricsExamples/AdaptiveBernoulliExperiment.lean) | A realized adaptive two-arm experiment |
+| [`EconometricsExamples.AdaptiveTwoArm`](../EconometricsExamples/AdaptiveTwoArm.lean) | A two-arm policy that reacts to the previous assignment |
+| [`EconometricsExamples.Adjustment`](../EconometricsExamples/Adjustment.lean) | Finite adjustment with and without overlap |
+| [`EconometricsExamples.AndersonRubin`](../EconometricsExamples/AndersonRubin.lean) | Exact Anderson–Rubin coverage in a small fixed design |
+| [`EconometricsExamples.ApproximateDistance`](../EconometricsExamples/ApproximateDistance.lean) | Minimum distance for a fold of the population mean |
+| [`EconometricsExamples.ApproximateSinh`](../EconometricsExamples/ApproximateSinh.lean) | A nonlinear approximate estimating equation under a fair-sign sample law |
+| [`EconometricsExamples.Attrition`](../EconometricsExamples/Attrition.lean) | Attrition |
+| [`EconometricsExamples.BartlettPredictiveAccuracy`](../EconometricsExamples/BartlettPredictiveAccuracy.lean) | Forecast comparison with serially correlated losses |
+| [`EconometricsExamples.BernoulliMixture`](../EconometricsExamples/BernoulliMixture.lean) | A two-component mixture along two successes |
+| [`EconometricsExamples.BinaryIVBounds`](../EconometricsExamples/BinaryIVBounds.lean) | A sharp nontrivial binary-IV interval |
+| [`EconometricsExamples.BinaryLATE`](../EconometricsExamples/BinaryLATE.lean) | Random encouragement with noncompliance |
+| [`EconometricsExamples.BinaryLogit`](../EconometricsExamples/BinaryLogit.lean) | Binary Logit |
+| [`EconometricsExamples.BoundedMartingale`](../EconometricsExamples/BoundedMartingale.lean) | Zero-variance boundary and checks for the reversal policy |
+| [`EconometricsExamples.CausalDesigns`](../EconometricsExamples/CausalDesigns.lean) | Three designs using profile-indexed potential outcomes |
+| [`EconometricsExamples.ChangingExperiments`](../EconometricsExamples/ChangingExperiments.lean) | A boundary transformation on increasing samples |
+| [`EconometricsExamples.CompleteRandomization`](../EconometricsExamples/CompleteRandomization.lean) | Completely randomized trials |
+| [`EconometricsExamples.Compliers`](../EconometricsExamples/Compliers.lean) | Noncompliance with the same data and different individual gains |
+| [`EconometricsExamples.ConditionalMoments`](../EconometricsExamples/ConditionalMoments.lean) | Conditional averaging and bridge identification |
+| [`EconometricsExamples.ContinuousATE`](../EconometricsExamples/ContinuousATE.lean) | Standardization and weighting in the continuous design |
+| [`EconometricsExamples.ContinuousAdjustment`](../EconometricsExamples/ContinuousAdjustment.lean) | Conditional treatment probability in the continuous design |
+| [`EconometricsExamples.ContinuousAdjustmentFailure`](../EconometricsExamples/ContinuousAdjustmentFailure.lean) | Failure of positivity with a continuous covariate |
+| [`EconometricsExamples.ContinuousAdjustmentLaw`](../EconometricsExamples/ContinuousAdjustmentLaw.lean) | Selection on a continuous covariate in a product of two uniform laws |
+| [`EconometricsExamples.CovarianceRange`](../EconometricsExamples/CovarianceRange.lean) | The diagonal bound and a persistent common shock |
+| [`EconometricsExamples.CrossFitted`](../EconometricsExamples/CrossFitted.lean) | Cross Fitted |
+| [`EconometricsExamples.CrossFittedPLR`](../EconometricsExamples/CrossFittedPLR.lean) | Cross Fitted PLR |
+| [`EconometricsExamples.DependentScores`](../EconometricsExamples/DependentScores.lean) | A mean interval for serially dependent scores |
+| [`EconometricsExamples.DiscreteSurvival`](../EconometricsExamples/DiscreteSurvival.lean) | Discrete Survival |
+| [`EconometricsExamples.DistributionalEffects`](../EconometricsExamples/DistributionalEffects.lean) | A population with the same two marginals and different winner shares |
+| [`EconometricsExamples.DoublyRobust`](../EconometricsExamples/DoublyRobust.lean) | Weighting and augmentation with fallible nuisance functions |
+| [`EconometricsExamples.ExchangeableRanks`](../EconometricsExamples/ExchangeableRanks.lean) | Four exchangeable scores |
+| [`EconometricsExamples.ExposureVariance`](../EconometricsExamples/ExposureVariance.lean) | Signed exposure variance with and without joint exposure |
+| [`EconometricsExamples.Extremum`](../EconometricsExamples/Extremum.lean) | Approximate extremum estimation on a two-point grid |
+| [`EconometricsExamples.FeasibleMovingAverage`](../EconometricsExamples/FeasibleMovingAverage.lean) | Feasible coverage with innovation variance four |
+| [`EconometricsExamples.Filtering`](../EconometricsExamples/Filtering.lean) | Filtering |
+| [`EconometricsExamples.FiniteMeanBridge`](../EconometricsExamples/FiniteMeanBridge.lean) | Checking the observed-law standardization interface on finite response tables |
+| [`EconometricsExamples.FinitePolicy`](../EconometricsExamples/FinitePolicy.lean) | Finite Policy |
+| [`EconometricsExamples.FiniteSufficiency`](../EconometricsExamples/FiniteSufficiency.lean) | Finite Sufficiency |
+| [`EconometricsExamples.FrischWaughLovell`](../EconometricsExamples/FrischWaughLovell.lean) | Partialling out an intercept |
+| [`EconometricsExamples.GMM`](../EconometricsExamples/GMM.lean) | GMM |
+| [`EconometricsExamples.HeldOutScores`](../EconometricsExamples/HeldOutScores.lean) | A held-out fold from one i.i.d. sequence |
+| [`EconometricsExamples.IdentifiedSet`](../EconometricsExamples/IdentifiedSet.lean) | Identification with a deterministic treated outcome |
+| [`EconometricsExamples.InterventionalMediation`](../EconometricsExamples/InterventionalMediation.lean) | Interventional Mediation |
+| [`EconometricsExamples.LinearMoments`](../EconometricsExamples/LinearMoments.lean) | Identification in a rank-deficient linear moment model |
+| [`EconometricsExamples.LinearTimeSeries`](../EconometricsExamples/LinearTimeSeries.lean) | Linear time-series examples |
+| [`EconometricsExamples.LocalEstimation`](../EconometricsExamples/LocalEstimation.lean) | Consistency without a global uniform law |
+| [`EconometricsExamples.LocalOverlap`](../EconometricsExamples/LocalOverlap.lean) | Standardizing on the supported part of a deterministic policy |
+| [`EconometricsExamples.LogitEfficientScore`](../EconometricsExamples/LogitEfficientScore.lean) | Logit Efficient Score |
+| [`EconometricsExamples.LogitLikelihoodRatio`](../EconometricsExamples/LogitLikelihoodRatio.lean) | Logit Likelihood Ratio |
+| [`EconometricsExamples.LongitudinalPolicy`](../EconometricsExamples/LongitudinalPolicy.lean) | Longitudinal Policy |
+| [`EconometricsExamples.MAOne`](../EconometricsExamples/MAOne.lean) | An unequal-weight moving average and the zero-sum boundary |
+| [`EconometricsExamples.ManyShock`](../EconometricsExamples/ManyShock.lean) | A triangular shift-share design with unequal exposure |
+| [`EconometricsExamples.MarginalIdentification`](../EconometricsExamples/MarginalIdentification.lean) | Missing support can destroy identification under randomization |
+| [`EconometricsExamples.MartingaleArray`](../EconometricsExamples/MartingaleArray.lean) | A serially dependent martingale difference with predictable scale |
+| [`EconometricsExamples.MatchedPairSensitivity`](../EconometricsExamples/MatchedPairSensitivity.lean) | Matched Pair Sensitivity |
+| [`EconometricsExamples.MeasurementError`](../EconometricsExamples/MeasurementError.lean) | Measurement Error |
+| [`EconometricsExamples.Network`](../EconometricsExamples/Network.lean) | Network |
+| [`EconometricsExamples.Normalization`](../EconometricsExamples/Normalization.lean) | Rescaling on feasible and impossible fibers |
+| [`EconometricsExamples.Overidentification`](../EconometricsExamples/Overidentification.lean) | Overidentification |
+| [`EconometricsExamples.PanelConsistency`](../EconometricsExamples/PanelConsistency.lean) | Consistency with dependence within a two-date panel |
+| [`EconometricsExamples.PanelWithin`](../EconometricsExamples/PanelWithin.lean) | A balanced panel with one unit and two dates |
+| [`EconometricsExamples.PartiallyLinear`](../EconometricsExamples/PartiallyLinear.lean) | Partially Linear |
+| [`EconometricsExamples.PeerEffects`](../EconometricsExamples/PeerEffects.lean) | Peer Effects |
+| [`EconometricsExamples.ProductExperiment`](../EconometricsExamples/ProductExperiment.lean) | Product Experiment |
+| [`EconometricsExamples.ProxyBridge`](../EconometricsExamples/ProxyBridge.lean) | A proxy bridge with binary latent confounding |
+| [`EconometricsExamples.QuadraticMean`](../EconometricsExamples/QuadraticMean.lean) | Quadratic Mean |
+| [`EconometricsExamples.QuasiLikelihood`](../EconometricsExamples/QuasiLikelihood.lean) | An explicit product-law client for misspecified Gaussian location |
+| [`EconometricsExamples.RegressionDiscontinuity`](../EconometricsExamples/RegressionDiscontinuity.lean) | Regression Discontinuity |
+| [`EconometricsExamples.RegularIV`](../EconometricsExamples/RegularIV.lean) | Regular IV confidence intervals |
+| [`EconometricsExamples.ReversalDesign`](../EconometricsExamples/ReversalDesign.lean) | Realizing the reversal experiment with independent biased coins |
+| [`EconometricsExamples.SaturationSpillover`](../EconometricsExamples/SaturationSpillover.lean) | Saturation Spillover |
+| [`EconometricsExamples.SequentialInversion`](../EconometricsExamples/SequentialInversion.lean) | Retention up to the first rejected time |
+| [`EconometricsExamples.SharpBounds`](../EconometricsExamples/SharpBounds.lean) | Sharpness regression tests and the cost of dropping a restriction |
+| [`EconometricsExamples.SharpNull`](../EconometricsExamples/SharpNull.lean) | Sharp Null |
+| [`EconometricsExamples.ShiftShareIV`](../EconometricsExamples/ShiftShareIV.lean) | Weighted shift-share IV and correlated shock assignment |
+| [`EconometricsExamples.SplitConformal`](../EconometricsExamples/SplitConformal.lean) | Absolute residuals from a fitted intercept |
+| [`EconometricsExamples.StaggeredDiD`](../EconometricsExamples/StaggeredDiD.lean) | Two adoption cohorts and a never-treated cohort |
+| [`EconometricsExamples.StaggeredDiDAggregation`](../EconometricsExamples/StaggeredDiDAggregation.lean) | Event-time aggregation with a changing cohort set |
+| [`EconometricsExamples.SurveyTotal`](../EconometricsExamples/SurveyTotal.lean) | A two-of-three unequal-probability survey |
+| [`EconometricsExamples.SyntheticControl`](../EconometricsExamples/SyntheticControl.lean) | Synthetic Control |
+| [`EconometricsExamples.TrialTransport`](../EconometricsExamples/TrialTransport.lean) | Trial Transport |
+| [`EconometricsExamples.TwoSampleMoments`](../EconometricsExamples/TwoSampleMoments.lean) | Two Sample Moments |
+| [`EconometricsExamples.TwoStep`](../EconometricsExamples/TwoStep.lean) | Two Step |
+| [`EconometricsExamples.UStatistics`](../EconometricsExamples/UStatistics.lean) | The sample variance kernel for binary observations |
+| [`EconometricsExamples.WeakOverlap`](../EconometricsExamples/WeakOverlap.lean) | A propensity that approaches zero |

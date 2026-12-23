@@ -1,5 +1,5 @@
 import Econometrics
-import Examples.BinaryIVBounds
+import EconometricsExamples.BinaryIVBounds
 
 /-!
 # Sharp binary-IV bounds for one randomized trial

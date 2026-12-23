@@ -1,7 +1,7 @@
 name = "econometrics"
 version = "0.2.0"
 keywords = ["econometrics", "statistics", "causal inference"]
-defaultTargets = ["Econometrics", "Examples"]
+defaultTargets = ["Econometrics", "EconometricsExamples"]
 
 [leanOptions]
 autoImplicit = false
@@ -16,4 +16,4 @@ rev = "v4.37.1"
 name = "Econometrics"
 
 [[lean_lib]]
-name = "Examples"
+name = "EconometricsExamples"

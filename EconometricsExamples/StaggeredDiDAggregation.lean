@@ -1,7 +1,7 @@
 module
 
 import Econometrics.Causal.StaggeredDiDAggregation
-import Examples.StaggeredDiD
+import EconometricsExamples.StaggeredDiD
 import Mathlib.Tactic.NormNum
 
 /-!

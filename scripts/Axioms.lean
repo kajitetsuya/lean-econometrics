@@ -1,12 +1,12 @@
 import Econometrics
-import Examples
+import EconometricsExamples
 import Lean.Util.CollectAxioms
 
 open Lean in
 run_cmd do
   let env ← getEnv
   for mod in env.header.moduleNames do
-    if mod.getRoot == `Econometrics || mod.getRoot == `Examples then
+    if mod.getRoot == `Econometrics || mod.getRoot == `EconometricsExamples then
       let some idx := env.getModuleIdx? mod | throwError "Missing module {mod}"
       let names := env.header.moduleData[idx.toNat]!.constNames
       for n in names do

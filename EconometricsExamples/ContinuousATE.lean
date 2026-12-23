@@ -1,7 +1,7 @@
 module
 
-public import Examples.ContinuousAdjustment
-public import Examples.ContinuousAdjustmentFailure
+public import EconometricsExamples.ContinuousAdjustment
+public import EconometricsExamples.ContinuousAdjustmentFailure
 public import Econometrics.Causal.MeanIdentification
 public import Econometrics.Causal.MeanWeighting
 import Mathlib.Tactic.NormNum

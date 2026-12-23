@@ -33,10 +33,10 @@ def audit():
         modules.add(module)
         names.add(name)
     expected = {".".join(file.relative_to(ROOT).with_suffix("").parts)
-                for folder in ("Econometrics", "Examples")
+                for folder in ("Econometrics", "EconometricsExamples")
                 for file in (ROOT / folder).rglob("*.lean")}
     # Some modules only re-export declarations from their imports.
-    if not names or not modules <= expected | {"Econometrics", "Examples"}:
+    if not names or not modules <= expected | {"Econometrics", "EconometricsExamples"}:
         raise ValueError("Empty or unexpected axiom inventory")
     print(f"Checked {len(names)} distinct declaration names in {len(modules)} modules.")
 

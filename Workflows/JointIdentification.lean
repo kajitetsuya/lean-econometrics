@@ -1,9 +1,9 @@
 import Econometrics.Identification.JointResponse
-import Examples.BinaryIVBounds
+import EconometricsExamples.BinaryIVBounds
 import Mathlib.Tactic.NormNum
 
 /-! Local trial specialization of MathEconLib issue #914, comment 7895816167,
-using Examples.BinaryIVBounds, lines 17–23. -/
+using EconometricsExamples.BinaryIVBounds, lines 17–23. -/
 
 open Econometrics.Identification Econometrics.Identification.ResponseTransport
 open Econometrics.Identification.JointResponse
